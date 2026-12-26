@@ -1,0 +1,638 @@
+{
+  "name": "原生格式统一测试",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 6,
+  "background": "#0e1116",
+  "layers": [
+    {
+      "id": "id-my403zdo-7-r1g2",
+      "name": "钢笔路径-TrimPaths",
+      "type": "path",
+      "text": "",
+      "color": "#2d8ceb",
+      "fontSize": 97,
+      "width": 900,
+      "height": 420,
+      "radius": 10,
+      "visible": true,
+      "locked": false,
+      "threeD": false,
+      "parentId": null,
+      "mask": "none",
+      "path": "-320,80 -160,-90 0,50 160,-110 320,40",
+      "anchors": [
+        {
+          "x": -320,
+          "y": 80,
+          "ix": 0,
+          "iy": 0,
+          "ox": 80,
+          "oy": -80
+        },
+        {
+          "x": -160,
+          "y": -90,
+          "ix": -80,
+          "iy": 80,
+          "ox": 80,
+          "oy": 70
+        },
+        {
+          "x": 0,
+          "y": 50,
+          "ix": -80,
+          "iy": -70,
+          "ox": 80,
+          "oy": -80
+        },
+        {
+          "x": 160,
+          "y": -110,
+          "ix": -80,
+          "iy": 80,
+          "ox": 80,
+          "oy": 75
+        },
+        {
+          "x": 320,
+          "y": 40,
+          "ix": -80,
+          "iy": -75,
+          "ox": 0,
+          "oy": 0
+        }
+      ],
+      "pathClosed": false,
+      "pathFill": false,
+      "lightType": "point",
+      "lightIntensity": 110,
+      "coneAngle": 55,
+      "falloff": 50,
+      "model": null,
+      "videoKey": "",
+      "videoName": "",
+      "videoDuration": 0,
+      "videoOffset": 0,
+      "speed": 1,
+      "volume": 100,
+      "muted": false,
+      "waveform": [],
+      "transitionIn": null,
+      "transitionOut": null,
+      "tracking": [],
+      "start": 0,
+      "end": 6,
+      "base": {
+        "anchorX": 0,
+        "anchorY": 0,
+        "anchorZ": 0,
+        "x": 960,
+        "y": 560,
+        "z": 0,
+        "scale": 100,
+        "scaleX": 100,
+        "scaleY": 100,
+        "rotation": 0,
+        "rotX": 0,
+        "rotY": 0,
+        "opacity": 100,
+        "trimStart": 0,
+        "draw": 100,
+        "trimOffset": 0
+      },
+      "keys": {
+        "anchorX": [],
+        "anchorY": [],
+        "anchorZ": [],
+        "x": [
+          {
+            "id": "id-my403zdu-16-imke",
+            "time": 0,
+            "value": 760,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdv-17-aimm",
+            "time": 3,
+            "value": 1160,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdv-18-ga7g",
+            "time": 6,
+            "value": 960,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          }
+        ],
+        "y": [
+          {
+            "id": "id-my403zdw-19-h56s",
+            "time": 0,
+            "value": 620,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdw-20-qnvi",
+            "time": 3,
+            "value": 500,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdx-21-yag6",
+            "time": 6,
+            "value": 560,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          }
+        ],
+        "z": [],
+        "scale": [],
+        "scaleX": [],
+        "scaleY": [],
+        "rotation": [
+          {
+            "id": "id-my403zdx-22-fhak",
+            "time": 0,
+            "value": -12,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdy-23-2tqy",
+            "time": 3,
+            "value": 12,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdy-24-xmvp",
+            "time": 6,
+            "value": 0,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          }
+        ],
+        "rotX": [],
+        "rotY": [],
+        "opacity": [],
+        "trimStart": [
+          {
+            "id": "id-my403zdr-11-u4vw",
+            "time": 0,
+            "value": 0,
+            "easing": "easeOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdr-12-ykmb",
+            "time": 3,
+            "value": 20,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zds-13-ex7n",
+            "time": 6,
+            "value": 0,
+            "easing": "linear",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          }
+        ],
+        "draw": [
+          {
+            "id": "id-my403zdp-8-joky",
+            "time": 0,
+            "value": 0,
+            "easing": "easeOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdq-9-5yvc",
+            "time": 2,
+            "value": 100,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdq-10-011g",
+            "time": 6,
+            "value": 80,
+            "easing": "linear",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          }
+        ],
+        "trimOffset": [
+          {
+            "id": "id-my403zds-14-k6dh",
+            "time": 0,
+            "value": 0,
+            "easing": "linear",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdt-15-9hs9",
+            "time": 6,
+            "value": 360,
+            "easing": "linear",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "id-my403zdz-25-p3dy",
+          "type": "glow",
+          "params": {
+            "intensity": 60
+          },
+          "colors": [],
+          "options": {}
+        }
+      ]
+    },
+    {
+      "id": "id-my403zdj-2-uv32",
+      "name": "标题",
+      "type": "text",
+      "text": "MotionGo 原生格式",
+      "color": "#ffffff",
+      "fontSize": 88,
+      "width": 1201,
+      "height": 238,
+      "radius": 24,
+      "visible": true,
+      "locked": false,
+      "threeD": false,
+      "parentId": null,
+      "mask": "none",
+      "path": "-260,60 -130,-70 0,40 130,-90 260,30",
+      "anchors": [
+        {
+          "x": -260,
+          "y": 60,
+          "ix": 0,
+          "iy": 0,
+          "ox": 65,
+          "oy": -65
+        },
+        {
+          "x": -130,
+          "y": -70,
+          "ix": -65,
+          "iy": 65,
+          "ox": 65,
+          "oy": 55
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "ix": -65,
+          "iy": -55,
+          "ox": 65,
+          "oy": -65
+        },
+        {
+          "x": 130,
+          "y": -90,
+          "ix": -65,
+          "iy": 65,
+          "ox": 65,
+          "oy": 60
+        },
+        {
+          "x": 260,
+          "y": 30,
+          "ix": -65,
+          "iy": -60,
+          "ox": 0,
+          "oy": 0
+        }
+      ],
+      "pathClosed": false,
+      "pathFill": true,
+      "lightType": "point",
+      "lightIntensity": 110,
+      "coneAngle": 55,
+      "falloff": 50,
+      "model": null,
+      "videoKey": "",
+      "videoName": "",
+      "videoDuration": 0,
+      "videoOffset": 0,
+      "speed": 1,
+      "volume": 100,
+      "muted": false,
+      "waveform": [],
+      "transitionIn": null,
+      "transitionOut": null,
+      "tracking": [],
+      "start": 0,
+      "end": 6,
+      "base": {
+        "anchorX": 0,
+        "anchorY": 0,
+        "anchorZ": 0,
+        "x": 960,
+        "y": 220,
+        "z": 0,
+        "scale": 100,
+        "scaleX": 100,
+        "scaleY": 100,
+        "rotation": 0,
+        "rotX": 0,
+        "rotY": 0,
+        "opacity": 100,
+        "trimStart": 0,
+        "draw": 100,
+        "trimOffset": 0
+      },
+      "keys": {
+        "anchorX": [],
+        "anchorY": [],
+        "anchorZ": [],
+        "x": [],
+        "y": [
+          {
+            "id": "id-my403zdl-3-9wmd",
+            "time": 0,
+            "value": 300,
+            "easing": "easeOutBack",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdl-4-dty5",
+            "time": 0.8,
+            "value": 220,
+            "easing": "easeInOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          }
+        ],
+        "z": [],
+        "scale": [],
+        "scaleX": [],
+        "scaleY": [],
+        "rotation": [],
+        "rotX": [],
+        "rotY": [],
+        "opacity": [
+          {
+            "id": "id-my403zdm-5-zzle",
+            "time": 0,
+            "value": 0,
+            "easing": "easeOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          },
+          {
+            "id": "id-my403zdn-6-blc4",
+            "time": 0.8,
+            "value": 100,
+            "easing": "easeOut",
+            "bezier": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
+          }
+        ],
+        "trimStart": [],
+        "draw": [],
+        "trimOffset": []
+      },
+      "effects": []
+    },
+    {
+      "id": "id-my403zdi-1-7r7t",
+      "name": "背景",
+      "type": "solid",
+      "text": "",
+      "color": "#0e1116",
+      "fontSize": 97,
+      "width": 1920,
+      "height": 1080,
+      "radius": 24,
+      "visible": true,
+      "locked": false,
+      "threeD": false,
+      "parentId": null,
+      "mask": "none",
+      "path": "-260,60 -130,-70 0,40 130,-90 260,30",
+      "anchors": [
+        {
+          "x": -260,
+          "y": 60,
+          "ix": 0,
+          "iy": 0,
+          "ox": 65,
+          "oy": -65
+        },
+        {
+          "x": -130,
+          "y": -70,
+          "ix": -65,
+          "iy": 65,
+          "ox": 65,
+          "oy": 55
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "ix": -65,
+          "iy": -55,
+          "ox": 65,
+          "oy": -65
+        },
+        {
+          "x": 130,
+          "y": -90,
+          "ix": -65,
+          "iy": 65,
+          "ox": 65,
+          "oy": 60
+        },
+        {
+          "x": 260,
+          "y": 30,
+          "ix": -65,
+          "iy": -60,
+          "ox": 0,
+          "oy": 0
+        }
+      ],
+      "pathClosed": false,
+      "pathFill": true,
+      "lightType": "point",
+      "lightIntensity": 110,
+      "coneAngle": 55,
+      "falloff": 50,
+      "model": null,
+      "videoKey": "",
+      "videoName": "",
+      "videoDuration": 0,
+      "videoOffset": 0,
+      "speed": 1,
+      "volume": 100,
+      "muted": false,
+      "waveform": [],
+      "transitionIn": null,
+      "transitionOut": null,
+      "tracking": [],
+      "start": 0,
+      "end": 6,
+      "base": {
+        "anchorX": 0,
+        "anchorY": 0,
+        "anchorZ": 0,
+        "x": 960,
+        "y": 540,
+        "z": 0,
+        "scale": 100,
+        "scaleX": 100,
+        "scaleY": 100,
+        "rotation": 0,
+        "rotX": 0,
+        "rotY": 0,
+        "opacity": 100,
+        "trimStart": 0,
+        "draw": 100,
+        "trimOffset": 0
+      },
+      "keys": {
+        "anchorX": [],
+        "anchorY": [],
+        "anchorZ": [],
+        "x": [],
+        "y": [],
+        "z": [],
+        "scale": [],
+        "scaleX": [],
+        "scaleY": [],
+        "rotation": [],
+        "rotX": [],
+        "rotY": [],
+        "opacity": [],
+        "trimStart": [],
+        "draw": [],
+        "trimOffset": []
+      },
+      "effects": []
+    }
+  ],
+  "camera": {
+    "yaw": -18,
+    "pitch": 10,
+    "zoom": 100
+  },
+  "light": {
+    "angle": -35,
+    "intensity": 100
+  },
+  "markers": []
+}

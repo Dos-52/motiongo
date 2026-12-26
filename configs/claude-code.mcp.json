@@ -1,0 +1,1 @@
+{"_说明":"Claude Code 配置：把本文件内容合并到项目根目录的 .mcp.json，或用命令 claude mcp add motiongo -- node /你的路径/motiongo-agent-plugin/server.js 添加。把下面路径换成你解压插件的实际路径（Windows 用双反斜杠或正斜杠）。","mcpServers":{"motiongo":{"args":["/你的路径/motiongo-agent-plugin/server.js"],"command":"node","env":{"MOTIONGO_API_KEY":"","MOTIONGO_API_URL":"","MOTIONGO_PROJECT_FILE":"/你的路径/motiongo-project.json"}}}}

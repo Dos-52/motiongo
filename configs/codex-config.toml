@@ -1,0 +1,12 @@
+# Codex 配置片段：把下面内容追加到 ~/.codex/config.toml
+# 把路径换成你解压插件的实际路径（Windows 示例：C:/Users/你的用户名/motiongo-agent-plugin/server.js）
+
+[mcp_servers.motiongo]
+command = "node"
+args = ["/你的路径/motiongo-agent-plugin/server.js"]
+
+[mcp_servers.motiongo.env]
+MOTIONGO_PROJECT_FILE = "/你的路径/motiongo-project.json"
+# 远程账号/积分服务上线后填写，未填写时为本地模式（不实际扣费）
+MOTIONGO_API_URL = ""
+MOTIONGO_API_KEY = ""

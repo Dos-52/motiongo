@@ -1,0 +1,19 @@
+{
+  "bin": {
+    "motiongo-mcp": "server.js"
+  },
+  "description": "MotionGo Agent 插件：让 Claude Code / Codex / Cursor 等 AI 通过 MCP 操作 MotionGo 工程（建图层、打关键帧、代码动画导入、AI 剪片）。",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "main": "server.js",
+  "name": "motiongo-agent-plugin",
+  "scripts": {
+    "check": "node --check server.js && node --check test-client.js",
+    "start": "node server.js",
+    "test": "node test-client.js"
+  },
+  "type": "commonjs",
+  "version": "0.2.0"
+}
