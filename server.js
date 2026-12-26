@@ -6,7 +6,7 @@
  * 建工程、导入代码动画、建图层、打关键帧、加特效、套风格预设、
  * 视频切段/转场/字幕/滤镜、导出工程与渲染任务。
  *
- * 数据格式（v0.2.0 起与网页编辑器统一）：
+ * 数据格式（v0.2.0 起与网页编辑器统一；v0.3.0 新增 Motionstyles 免费素材库工具）：
  * 本地维护的工程 JSON 即 MotionGo 网页编辑器原生格式，导入零转换、关键帧不丢：
  * - 根对象：name/width/height/fps/duration/background/layers/camera/light/markers
  * - layers 最上层在前；时间秒；x/y 为图层中心像素；scale/opacity 百分数；
@@ -35,7 +35,7 @@ const path = require('path');
 const readline = require('readline');
 
 const SERVER_NAME = 'motiongo';
-const SERVER_VERSION = '0.2.0';
+const SERVER_VERSION = '0.3.0';
 const PROTOCOL_VERSION = '2024-11-05';
 
 const API_URL = process.env.MOTIONGO_API_URL || '';
@@ -486,6 +486,9 @@ const CREDIT_COST = {
   export_video: 5,
   get_project: 0,
   ai_commerce_script: 3,
+  search_assets: 0,
+  get_asset: 0,
+  search_icons: 0,
 };
 
 async function checkCredits(toolName) {
@@ -737,6 +740,100 @@ function aiCommerceScript(args) {
   return { hooks, layers: created.map((l) => l.name), duration: project.duration };
 }
 
+
+// ---------------------------------------------------------------------------
+// Motionstyles 免费素材库（公开 API，无账号无密钥；免费项可商用不用署名）
+// ---------------------------------------------------------------------------
+
+const MOTIONSTYLES_API = 'https://www.motionstyles.com/api';
+const USABLE_FORMATS = ['png', 'jpg', 'jpeg', 'svg', 'otf', 'ttf', 'wav', 'mp3', 'mp4', 'mov', 'webp', 'gif', 'obj'];
+const ADOBE_FORMATS = ['aep', 'prproj', 'mogrt', 'psd', 'pat', 'abr', 'atn', 'ai', 'indd'];
+
+function annotateAsset(a) {
+  const formats = (a.formats || []).map((f) => String(f).toLowerCase());
+  const usable = formats.filter((f) => USABLE_FORMATS.includes(f));
+  const adobe = formats.filter((f) => ADOBE_FORMATS.includes(f));
+  let availability;
+  if (usable.length) availability = 'MotionGo 可用（' + usable.join('/') + '）';
+  else if (adobe.length) availability = '需 AE/Adobe 软件，MotionGo 不可用（' + adobe.join('/') + '）';
+  else availability = '格式未知，请看详情确认';
+  return {
+    slug: a.slug, title: a.title, category: a.category, types: a.types,
+    creator: a.creator, price: a.price, formats, fileSize: a.file_size,
+    imageUrl: a.image_url, preview: a.preview || null,
+    pageUrl: a.page_url, downloadUrl: a.download_url || null,
+    motiongoUsable: usable.length > 0, availability,
+    description: a.description ? String(a.description).slice(0, 200) : undefined,
+  };
+}
+
+async function motionstylesGet(pathname) {
+  let res;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    res = await fetch(MOTIONSTYLES_API + pathname, {
+      headers: { Accept: 'application/json', 'User-Agent': 'MotionGo-Agent-Plugin/0.3.0' },
+      signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+  } catch (e) {
+    throw new Error('连不上 Motionstyles 素材库（' + e.message + '）。请检查网络后重试，工程本身不受影响。');
+  }
+  if (res.status === 429) {
+    throw new Error('Motionstyles 限速了（下载限 20 次/分钟、60 次/小时）。等一会儿再搜，或缩小关键词。');
+  }
+  if (res.status === 404) throw new Error('Motionstyles 上没找到这个素材（404），检查 slug 是否拼对。');
+  if (!res.ok) throw new Error('Motionstyles 接口返回 HTTP ' + res.status + '，稍后再试。');
+  return res.json();
+}
+
+async function searchAssets(args) {
+  if (!args.query) throw new Error('缺少参数 query（搜索关键词，英文效果更好，如 noise / torn paper）');
+  const qs = new URLSearchParams({ q: String(args.query) });
+  if (args.category) qs.set('category', String(args.category));
+  const data = await motionstylesGet('/assets?' + qs.toString());
+  let results = (data.results || []).map(annotateAsset);
+  // MotionGo 可用的排前面
+  results.sort((a, b) => (b.motiongoUsable ? 1 : 0) - (a.motiongoUsable ? 1 : 0));
+  const limit = Math.min(Math.max(num(args.limit, 10), 1), 30);
+  results = results.slice(0, limit);
+  return {
+    message: '在 Motionstyles 免费素材库搜到 ' + results.length + ' 项（MotionGo 可用的排在前面）。免费项可商用不用署名；不可转售文件本身、不可用于训练模型。下载限速 20 次/分钟、60 次/小时，只下当前工程需要的。',
+    query: args.query, category: args.category || null,
+    hasMore: !!data.has_more, licenseUrl: data.license_url || 'https://www.motionstyles.com/license',
+    results,
+  };
+}
+
+async function getAsset(args) {
+  if (!args.slug) throw new Error('缺少参数 slug（search_assets 结果里的 slug）');
+  const data = await motionstylesGet('/assets/' + encodeURIComponent(String(args.slug)));
+  const asset = annotateAsset(data.asset || data);
+  if (data.files) asset.files = data.files;
+  if ((data.asset || data).files) asset.files = (data.asset || data).files;
+  return {
+    message: '素材详情：' + asset.title + '。' + asset.availability + '。免费项可商用不用署名，不可转售文件本身。',
+    asset,
+  };
+}
+
+async function searchIcons(args) {
+  if (!args.query) throw new Error('缺少参数 query（图标关键词，英文，如 shopping cart）');
+  const qs = new URLSearchParams({ q: String(args.query) });
+  if (args.set) qs.set('set', String(args.set));
+  const data = await motionstylesGet('/icons?' + qs.toString());
+  const limit = Math.min(Math.max(num(args.limit, 10), 1), 30);
+  const results = (data.results || []).slice(0, limit).map((i) => ({
+    name: i.name, set: i.set, setName: i.set_name, license: i.license,
+    svgUrl: i.svg_url, svg: i.svg,
+  }));
+  return {
+    message: '搜到 ' + results.length + ' 个免费 SVG 图标（共 ' + (data.total != null ? data.total : results.length) + ' 个匹配）。图标用 currentColor 上色，可直接把 svg 代码用作图层素材。',
+    query: args.query, set: args.set || null, total: data.total, results,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 工具定义（tools/list）
 // ---------------------------------------------------------------------------
@@ -986,6 +1083,46 @@ const TOOLS = [
       '读取当前工程：返回网页编辑器原生格式的完整工程 JSON（layers 最上层在前，keys 按属性分组），可直接保存后在 MotionGo 网页编辑器零转换导入打开，关键帧不丢。免费操作。',
     inputSchema: { type: 'object', properties: {} },
   },
+  {
+    name: 'search_assets',
+    description:
+      '搜索 Motionstyles 免费素材库（900+ 模板/图形/字体/音乐/音效，无账号无密钥）：关键词搜索，返回标题、格式、预览图、下载链接，并标注 MotionGo 是否可用（png/jpg/svg/字体/音频/mp4 可用；aep/psd 等需 AE，标注不可用并排在后面）。免费项可商用不用署名，不可转售文件本身。免费操作。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: '搜索关键词，英文效果更好，如 noise / torn paper / swoosh' },
+        category: { type: 'string', description: '可选分类，如 graphics / fonts / music / sfx / video' },
+        limit: { type: 'number', description: '返回条数，默认 10，最多 30' },
+      },
+      required: ['query'],
+    },
+  },
+  {
+    name: 'get_asset',
+    description:
+      '查看 Motionstyles 某个素材的详情（含压缩包内文件列表、格式、下载链接与 MotionGo 可用性标注）。slug 来自 search_assets 结果。免费操作。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        slug: { type: 'string', description: '素材 slug' },
+      },
+      required: ['slug'],
+    },
+  },
+  {
+    name: 'search_icons',
+    description:
+      '搜索 21000+ 免费开源 SVG 图标（Lucide/Tabler/Phosphor/Material Symbols 等）：返回图标名、所属集、license、SVG 代码与链接，可直接用作图层素材，currentColor 上色。免费操作。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: '图标关键词，英文，如 shopping cart / play / arrow' },
+        set: { type: 'string', description: '可选图标集，如 lucide / tabler / phosphor' },
+        limit: { type: 'number', description: '返回条数，默认 10，最多 30' },
+      },
+      required: ['query'],
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1178,6 +1315,18 @@ async function callTool(name, args) {
     case 'get_project': {
       ensureProject();
       result = { project, file: PROJECT_FILE };
+      break;
+    }
+    case 'search_assets': {
+      result = await searchAssets(args);
+      break;
+    }
+    case 'get_asset': {
+      result = await getAsset(args);
+      break;
+    }
+    case 'search_icons': {
+      result = await searchIcons(args);
       break;
     }
     default:

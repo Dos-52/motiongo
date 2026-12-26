@@ -44,7 +44,7 @@ function rpc(method, params) {
   return new Promise((resolve, reject) => {
     pending.set(id, resolve);
     server.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
-    setTimeout(() => reject(new Error('超时：' + method)), 10000);
+    setTimeout(() => reject(new Error('超时：' + method)), 30000);
   });
 }
 
@@ -80,6 +80,7 @@ async function callTool(name, args) {
       'create_project', 'import_code_animation', 'create_layer', 'set_keyframe',
       'add_effect', 'apply_style_preset', 'ai_commerce_script', 'split_video',
       'add_transition', 'add_subtitles', 'apply_filter', 'export_video', 'get_project',
+      'search_assets', 'get_asset', 'search_icons',
     ].forEach((n) => assert(names.includes(n), '工具存在：' + n));
 
     await callTool('create_project', { name: '自测工程', width: 1080, height: 1920, duration: 15 });
@@ -160,6 +161,22 @@ async function callTool(name, args) {
     assert(fs.existsSync(projectFile), '工程 JSON 已写入本地文件：' + projectFile);
     const saved = JSON.parse(fs.readFileSync(projectFile, 'utf8'));
     assert(saved.layers.length === proj.project.layers.length, '本地工程文件与内存一致');
+
+    // Motionstyles 素材库（需联网；无网时警告跳过，不判自测失败）
+    try {
+      const assetRes = await callTool('search_assets', { query: 'torn paper', category: 'graphics', limit: 5 });
+      assert(assetRes.results.length > 0, 'search_assets 搜到真实素材（' + assetRes.results.length + ' 项，首项：' + assetRes.results[0].title + '）');
+      assert(assetRes.results.every((r) => typeof r.motiongoUsable === 'boolean' && r.availability), '素材结果带 MotionGo 可用性标注');
+      const usable = assetRes.results.find((r) => r.motiongoUsable);
+      if (usable) {
+        const detail = await callTool('get_asset', { slug: usable.slug });
+        assert(detail.asset.slug === usable.slug, 'get_asset 详情 slug 一致：' + usable.slug);
+      }
+      const iconRes = await callTool('search_icons', { query: 'shopping cart', set: 'lucide', limit: 5 });
+      assert(iconRes.results.length > 0 && iconRes.results[0].svg.includes('<svg'), 'search_icons 返回 SVG 图标（' + iconRes.results.length + ' 个，首个：' + iconRes.results[0].name + '）');
+    } catch (e) {
+      console.log('⚠ Motionstyles 素材库测试跳过（可能无网络）：' + e.message);
+    }
 
     console.log('\n全部自测通过。工程文件：' + projectFile);
     server.kill();

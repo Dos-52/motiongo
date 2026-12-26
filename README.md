@@ -46,7 +46,7 @@
    - **Codex**：`configs/codex-config.toml` 的内容追加到 `~/.codex/config.toml`
    - **Cursor**：`configs/cursor-mcp.json` 的内容合并到 `~/.muse/mcp.json`
      （或项目里的 `.muse/mcp.json`）
-3. 重启 AI 客户端，在工具列表里应能看到 `motiongo` 的 13 个工具。
+3. 重启 AI 客户端，在工具列表里应能看到 `motiongo` 的 16 个工具。
 4. 先自测一下插件本身：在插件文件夹里运行 `node test-client.js`，
    看到「全部自测通过」说明服务器正常。
 
@@ -61,12 +61,14 @@
 - 「套用霓虹夜店风格预设，种子词夏日上新。」
 - 「把视频在第 3 秒和第 6 秒切开，交界处加缩放模糊转场，再按这份文案生成字幕。」
 - 「导出 1080p 竖屏渲染任务，并把工程 JSON 给我。」
+- 「在素材库里搜 torn paper 纹理和 swoosh 音效，挑 MotionGo 能用的下载链接给我。」
+- 「搜一个 shopping cart 图标，把 SVG 用到结尾 CTA 旁边。」
 
 AI 搭好的工程保存在本地 `motiongo-project.json`（路径可用环境变量
 `MOTIONGO_PROJECT_FILE` 指定），在 MotionGo 网页编辑器里导入这个文件即可打开精修。
 `examples/示例工程.json` 是一份自测生成的示例工程，可直接导入看效果。
 
-## 工具清单（13 个）
+## 工具清单（16 个）
 
 | 工具 | 作用 | 积分 |
 | --- | --- | --- |
@@ -83,6 +85,22 @@ AI 搭好的工程保存在本地 `motiongo-project.json`（路径可用环境�
 | apply_filter | 套调色滤镜 | 1 |
 | export_video | 生成导出渲染任务 | 5 |
 | get_project | 读取完整工程 JSON | 免费 |
+| search_assets | 搜 Motionstyles 免费素材库（900+，标注 MotionGo 是否可用） | 免费 |
+| get_asset | 查看某个素材详情与包内文件 | 免费 |
+| search_icons | 搜 21000+ 免费 SVG 图标（返回 SVG 代码） | 免费 |
+
+## 素材库：Motionstyles 免费素材（v0.3.0 新增）
+
+插件内置 Motionstyles 免费素材库搜索，无需账号和 API 密钥：
+900+ 模板、图形、字体、音乐、音效，外加 21000+ 开源 SVG 图标。
+
+- `search_assets` 按关键词（英文效果更好，如 `noise`、`torn paper`）搜索，
+  结果标注 MotionGo 可用性：png/jpg/svg/字体/音频/mp4 可直接用；
+  aep/prproj/mogrt/psd 等需 AE/Adobe 软件，标注「需 AE，MotionGo 不可用」并排在后面。
+- `get_asset` 看详情与压缩包内文件；`search_icons` 直接返回 SVG 代码。
+- **授权注意**：免费项可用于个人和商业项目、不用署名；
+  但**不可转售文件本身、不可用于训练 AI 模型**。下载限速 20 次/分钟、60 次/小时，
+  只下载当前工程需要的。完整条款见 https://www.motionstyles.com/license
 
 ## 配置项（环境变量）
 
